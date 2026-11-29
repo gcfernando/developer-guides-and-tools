@@ -53,7 +53,7 @@ function submit(ui, query) {
 }
 
 test('metadata search finds filenames, combined terms, topics and empty results', () => {
-  assert(searchRecords(records, 'LEARNING-PATH').some(record => record.source.endsWith('LEARNING-PATH.md')));
+  assert(searchRecords(records, 'SPECIAL-METHODS.MD').some(record => record.source === 'docs/python/special-methods.md'));
   assert(searchRecords(records, 'sql performance').some(record => record.source.includes('10-performance')));
   const python = searchRecords(records, 'Python', 'Python');
   assert(python.length > 0);
@@ -100,9 +100,10 @@ test('search reports no matches and caps long results without hiding their total
   assert.equal(ui.results.children.length, 0);
   assert.match(ui.status.textContent, /No matches/);
   submit(ui, '');
-  ui.topic.value = 'Data science and machine learning';
+  ui.topic.value = 'Python';
   ui.topic.dispatchEvent(new ui.window.Event('change'));
   const total = searchRecords(records, '', ui.topic.value).length;
+  assert(total > 0, 'The selected topic must contain indexed resources.');
   assert.equal(ui.results.children.length, Math.min(total, 20));
   assert.match(ui.status.textContent, new RegExp('^' + total + ' match'));
   const crowded = await load(Array.from({length: 27}, (_, index) => ({
