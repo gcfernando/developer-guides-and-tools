@@ -15,7 +15,7 @@ Choose one goal and follow one resource. Reading a guide does not require instal
 
 ## Prerequisites belong to each resource
 
-Programming examples require their stated language/tool version. Database exercises require a disposable database. The [ML practical workbook](../examples/machine-learning/ml-practical-lessons/README.md) provides Python setup, synthetic CSVs and lesson ZIPs; extract a lesson before running it. Containers require a runtime and Compose provider. The local AI lab explains its Windows, Python and Ollama setup. Windows maintenance requires an elevated session and a deliberate maintenance window.
+Programming examples require their stated language/tool version. Database exercises require a disposable database. Containers require a runtime and Compose provider. The local AI lab explains its Windows, Python and Ollama setup. Windows maintenance requires an elevated session and a deliberate maintenance window.
 
 ## A useful study session
 

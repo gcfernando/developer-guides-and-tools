@@ -1,3 +1,0 @@
-Original picture: 5 columns by 5 rows.
-Resized picture: 8 columns by 8 rows.
-Pixel count: 25 before, 64 after.

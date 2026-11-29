@@ -17,7 +17,6 @@ Choose a topic below. On the website, **Search library** also finds guides and t
 <ul class="catalog-topics">
 <li><a href="#catalog-topic-python">Python</a></li>
 <li><a href="#catalog-topic-c-and-net">C# and .NET</a></li>
-<li><a href="#catalog-topic-data-science-and-machine-learning">Data science and machine learning</a></li>
 <li><a href="#catalog-topic-databases">Databases</a></li>
 <li><a href="#catalog-topic-cloud-and-azure">Cloud and Azure</a></li>
 <li><a href="#catalog-topic-containers">Containers</a></li>
@@ -47,16 +46,6 @@ Choose a topic below. On the website, **Search library** also finds guides and t
 | Resource | Format | Level |
 |---|---|---|
 | [Object-Oriented Programming with C# and .NET](docs/csharp-dotnet/oop.md) | Course | Beginner to advanced |
-
-<a id="catalog-topic-data-science-and-machine-learning"></a>
-
-## Data science and machine learning
-
-| Resource | Format | Level |
-|---|---|---|
-| [Machine Learning Practical Lessons — Python Workbook](examples/machine-learning/ml-practical-lessons/README.md) | Practical course guide and lesson downloads | Beginner to advanced |
-| [Data Science and Machine Learning — Practical Python Workbook](examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.md) | Python workbook | Beginner to advanced |
-| [Machine Learning Practical Lessons — Browser Workbook](https://gcfernando.github.io/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html) | Browser workbook | Beginner to advanced |
 
 <a id="catalog-topic-databases"></a>
 

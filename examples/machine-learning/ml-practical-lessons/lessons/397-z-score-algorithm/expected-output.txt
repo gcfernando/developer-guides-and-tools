@@ -1,2 +1,0 @@
-Z-scores: [0.0, 24.49, 1.63]
-Flagged: [False, True, False]

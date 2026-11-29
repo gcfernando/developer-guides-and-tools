@@ -1,3 +1,0 @@
-Replay transitions: 8
-DQN policy: [1, 1, 1, 1]
-Moves for test starts: [1, 1, 1]

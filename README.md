@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Developer Guides, Cheat Sheets and Practical Tools"
-description: "Study Python, machine learning, C#/.NET, SQL and Azure. Find Linux, Git and container references, interactive learning tools and documented utilities."
+description: "Study Python, C#/.NET, SQL and Azure. Find Linux, Git and container references, interactive learning tools and documented utilities."
 permalink: /repository/
 canonical_url: https://gcfernando.github.io/developer-guides-and-tools/
 sitemap: false
@@ -12,7 +12,7 @@ sitemap: false
 
 # Developer guides and tools
 
-Practical guides, command references and examples for learning Python, machine learning, C#/.NET, SQL and Azure.
+Practical guides, command references and examples for learning Python, C#/.NET, SQL and Azure.
 
 [![Repository standards](https://github.com/gcfernando/developer-guides-and-tools/actions/workflows/repository-standards.yml/badge.svg)](https://github.com/gcfernando/developer-guides-and-tools/actions/workflows/repository-standards.yml) [![Read the documentation](https://img.shields.io/badge/Read-the_documentation-2563eb?style=flat-square)](https://gcfernando.github.io/developer-guides-and-tools/)
 
@@ -27,7 +27,6 @@ Choose a resource below to start reading. **Open in browser** links launch the p
 
 | Your goal | First step |
 | --- | --- |
-| Read the Data Science and Machine Learning workbook | **[Open the browser workbook](https://gcfernando.github.io/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html)** or [read the Markdown edition](examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.md). |
 | Learn a subject from the beginning | Choose a [learning path](docs/learning-paths/index.md), then follow its guides in order. |
 | Search Linux commands or explore AI learning tools | Choose a [browser tool below](#open-a-workbook-or-tool-in-your-browser). |
 | Find a specific command or concept | Use the [reference index below](#command-and-browser-references) or [complete resource catalog](documentation.md). |
@@ -41,15 +40,12 @@ Click **Open in browser** to use the resource immediately. Opening an `.html` fi
 
 | Resource | Open in browser | Setup, downloads or source guide |
 | --- | --- | --- |
-| **Data Science and Machine Learning workbook** | **[Open in browser](https://gcfernando.github.io/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html)** | [Course and lesson downloads](examples/machine-learning/ml-practical-lessons/README.md) · [Python setup](examples/machine-learning/ml-practical-lessons/SETUP.md) · [Glossary](examples/machine-learning/ml-practical-lessons/GLOSSARY.md) |
 | Linux command reference | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/linux-command-reference/index.html) | [Search and offline-use guide](apps/linux-command-reference/README.md) |
 | AI Learning Atlas | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/ai-learning-atlas/index.html) | [Study paths and progress backups](apps/ai-learning-atlas/README.md) |
 | AI coding add-ons | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/ai-coding-addons/index.html) | [Installation and configuration guide](docs/ai/coding-addons.md) |
 | Claude Code agent teams | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/ai-agent-team-guides/claude-code-guide.html) | [Team files, downloads and practice scripts](apps/ai-agent-team-guides/README.md) |
 | OpenAI Codex agent teams | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/ai-agent-team-guides/openai-codex-guide.html) | [Team files, downloads and practice scripts](apps/ai-agent-team-guides/README.md) |
 | GitHub Copilot agent teams | [Open in browser](https://gcfernando.github.io/developer-guides-and-tools/apps/ai-agent-team-guides/github-copilot-guide.html) | [Team files, downloads and practice scripts](apps/ai-agent-team-guides/README.md) |
-
-To find the ML workbook in GitHub's file list, follow **examples → machine-learning → ml-practical-lessons → Data-Science-and-Machine-Learning.html** ([view the file on GitHub](https://github.com/gcfernando/developer-guides-and-tools/blob/main/examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html)). For offline use, download the repository and keep the workbook folder together so its diagrams and lesson downloads remain available.
 
 <a id="programming-databases-and-cloud"></a>
 
@@ -61,7 +57,6 @@ To find the ML workbook in GitHub's file list, follow **examples → machine-lea
 | C# and .NET | [C#/.NET learning path](docs/learning-paths/csharp-dotnet.md) | [Object-oriented design and testing](docs/csharp-dotnet/oop.md) |
 | SQL | [SQL learning path](docs/learning-paths/sql.md) | [SQL Server and MySQL course](docs/databases/sql-server-and-mysql.md) or [ordered part readers](docs/databases/sql-server-and-mysql/index.md) |
 | Azure | [Azure learning path](docs/learning-paths/azure.md) | [Engineering cheat sheet](docs/cloud/azure/engineering-cheat-sheet.md) and [resource reference](docs/cloud/azure/resource-reference.md) |
-| Data science and machine learning | [Practical learning path](docs/learning-paths/machine-learning.md) | [Read the workbook](examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.md) · [Lesson downloads and setup](examples/machine-learning/ml-practical-lessons/README.md) |
 | Local AI | [Local AI learning path](docs/learning-paths/local-ai.md) | [Ollama and Streamlit chat application lab](docs/ai/local-ai-chat-lab.md) |
 
 Keep the courses' exercise order, prerequisites and code context. SQL Server and MySQL examples use different dialects. Figures and recorded outputs are teaching material; repository checks do not establish that every example runs with every library version. Version-dependent details should be checked against each guide's linked official sources.
@@ -110,7 +105,7 @@ git clone https://github.com/gcfernando/developer-guides-and-tools.git
 cd developer-guides-and-tools
 ```
 
-Open the selected guide or browser application from the copy. Follow its companion README to install dependencies and run examples. For the [ML practical lessons](examples/machine-learning/ml-practical-lessons/README.md), keep the complete workbook folder together and extract each lesson ZIP before running its Python scripts. Keep practice files and private configuration separate from reference material.
+Open the selected guide or browser application from the copy. Follow its companion README to install dependencies and run examples. Keep practice files and private configuration separate from reference material.
 
 <a id="repository-structure"></a>
 
@@ -120,10 +115,10 @@ Use these entry points to browse each part of the collection. The [complete reso
 
 | Area | What you will find | Start here |
 | --- | --- | --- |
-| Learning paths | Suggested study order for Python, C#/.NET, SQL, Azure, machine learning and local AI | [Choose a path](docs/learning-paths/index.md) |
+| Learning paths | Suggested study order for Python, C#/.NET, SQL, Azure and local AI | [Choose a path](docs/learning-paths/index.md) |
 | `docs/` | Courses, cheat sheets, AI guides and the IPTV/VLC reference | [Browse guides by subject](documentation.md) |
 | `apps/` | Linux search, AI Learning Atlas, coding add-ons and agent team browser guides | [Browse browser tools](apps/README.md) |
-| `examples/` | ML lessons, local Compose services, WSL2 settings and AI client configuration | [Browse practice examples](examples/README.md) |
+| `examples/` | Local Compose services, WSL2 settings and AI client configuration | [Browse practice examples](examples/README.md) |
 | `tools/` | PowerShell line-ending conversion and Windows maintenance | [Browse utilities](tools/README.md) |
 | `templates/` | Reusable Codex, Claude, Copilot and ChatGPT instructions | [Choose an instruction template](templates/ai-instructions/README.md) |
 | `maintenance/` | Content conventions, migration history and source provenance | [Content style](maintenance/content-style-guide.md) · [Migration record](maintenance/migration/README.md) · [Validation record](maintenance/validation-report.md) |

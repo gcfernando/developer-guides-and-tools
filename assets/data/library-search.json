@@ -1,23 +1,5 @@
 [
   {
-    "title": "A new table to try yourself",
-    "description": "Open the wine project files, data dictionary, starter code, assignment and source notes.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/projects/wine/README.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/projects/wine/README.html"
-  },
-  {
-    "title": "A small start with Python",
-    "description": "Learn the Python basics used in this course, including values, lists, tables, functions and predictions.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/PYTHON-BASICS.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/PYTHON-BASICS.html"
-  },
-  {
     "title": "AI Agent Team Guides",
     "description": "Create lead, developer, QA tester and DevOps teams in Claude Code, OpenAI Codex and GitHub Copilot.",
     "topic": "AI",
@@ -99,15 +81,6 @@
     "url": "/developer-guides-and-tools/cloud/azure/resource-reference/"
   },
   {
-    "title": "Build a model for a new table",
-    "description": "Use real wine measurements to plan, build and check a machine learning project independently.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/INDEPENDENT-PROJECT.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/INDEPENDENT-PROJECT.html"
-  },
-  {
     "title": "C# and .NET Learning Path",
     "description": "A suggested progression from C# classes and interfaces to design, testing, SQL and Azure.",
     "topic": "Learning paths",
@@ -115,15 +88,6 @@
     "level": "",
     "source": "docs/learning-paths/csharp-dotnet.md",
     "url": "/developer-guides-and-tools/learning-paths/csharp-dotnet/"
-  },
-  {
-    "title": "Check and teach this course",
-    "description": "Build, check and teach the beginner machine learning course, and record evidence from learner practice.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/TEACHING.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/TEACHING.html"
   },
   {
     "title": "Claude Code Agent Team Guide",
@@ -153,26 +117,8 @@
     "url": "/developer-guides-and-tools/examples/ai-clients/copilot/"
   },
   {
-    "title": "Data Science and Machine Learning — Practical Python Workbook",
-    "description": "Learn data preparation, evaluation and local model services with worked Python lessons, made-up data and downloadable exercises.",
-    "topic": "Data science and machine learning",
-    "type": "Python workbook",
-    "level": "Beginner to advanced",
-    "source": "examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/"
-  },
-  {
-    "title": "Data source and licence",
-    "description": "Read the source, licence and limits of the wine measurements used in the independent project.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/projects/wine/SOURCE.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/projects/wine/SOURCE.html"
-  },
-  {
     "title": "Developer Configuration and Environment Examples",
-    "description": "Choose practical machine learning lessons, a local service stack, WSL settings or AI client configuration examples, with setup instructions and limits.",
+    "description": "Choose a local service stack, WSL settings or AI client configuration examples, with setup instructions and limits.",
     "topic": "Library",
     "type": "Guide",
     "level": "",
@@ -190,7 +136,7 @@
   },
   {
     "title": "Developer Guides, Cheat Sheets & Tools",
-    "description": "Learn Python, machine learning, C#/.NET, SQL and Azure. Find Git and container cheat sheets, interactive Linux and AI references, scripts and examples.",
+    "description": "Learn Python, C#/.NET, SQL and Azure. Find Git and container cheat sheets, interactive Linux and AI references, scripts and examples.",
     "topic": "Library",
     "type": "Guide",
     "level": "",
@@ -199,7 +145,7 @@
   },
   {
     "title": "Developer Guides, Cheat Sheets and Practical Tools",
-    "description": "Study Python, machine learning, C#/.NET, SQL and Azure. Find Linux, Git and container references, interactive learning tools and documented utilities.",
+    "description": "Study Python, C#/.NET, SQL and Azure. Find Linux, Git and container references, interactive learning tools and documented utilities.",
     "topic": "Library",
     "type": "Guide",
     "level": "",
@@ -208,7 +154,7 @@
   },
   {
     "title": "Developer Learning Paths",
-    "description": "Suggested routes through Python, machine learning, C#/.NET, SQL, Azure and local AI guides.",
+    "description": "Suggested routes through Python, C#/.NET, SQL, Azure and local AI guides.",
     "topic": "Learning paths",
     "type": "Learning path",
     "level": "",
@@ -223,15 +169,6 @@
     "level": "Beginner to advanced",
     "source": "docs/containers/docker-cheat-sheet.md",
     "url": "/developer-guides-and-tools/containers/docker-cheat-sheet/"
-  },
-  {
-    "title": "Extra topics, one small step at a time",
-    "description": "Explore optional machine learning topics after learning the basic skills they need.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/ELECTIVES.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/ELECTIVES.html"
   },
   {
     "title": "Getting Started with the Developer Library",
@@ -325,48 +262,12 @@
   },
   {
     "title": "Machine Learning Practical Learning Path",
-    "description": "Follow Python lessons from a first CSV prediction through data cleaning, evaluation and a local delivery-model service.",
+    "description": "The practical machine learning course has been removed. Browse the remaining learning paths and AI resources.",
     "topic": "Learning paths",
     "type": "Learning path",
     "level": "",
     "source": "docs/learning-paths/machine-learning.md",
     "url": "/developer-guides-and-tools/learning-paths/machine-learning/"
-  },
-  {
-    "title": "Machine Learning Practical Lessons — Browser Workbook",
-    "description": "Read worked lessons, search lesson downloads and follow a practical Python course with synthetic datasets.",
-    "topic": "Data science and machine learning",
-    "type": "Browser workbook",
-    "level": "Beginner to advanced",
-    "source": "examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/Data-Science-and-Machine-Learning.html"
-  },
-  {
-    "title": "Machine Learning Practical Lessons — Glossary",
-    "description": "Look up data, model training, evaluation and service terms with links to worked Python exercises.",
-    "topic": "Data science and machine learning",
-    "type": "Guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/GLOSSARY.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/glossary/"
-  },
-  {
-    "title": "Machine Learning Practical Lessons — Python Workbook",
-    "description": "Learn data preparation, model evaluation and local prediction services with a guided Python workbook, synthetic datasets and downloadable lessons.",
-    "topic": "Data science and machine learning",
-    "type": "Practical course guide and lesson downloads",
-    "level": "Beginner to advanced",
-    "source": "examples/machine-learning/ml-practical-lessons/README.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/guide/"
-  },
-  {
-    "title": "Make useful project choices",
-    "description": "Choose a useful machine learning question, compare a simple baseline and plan a fair check.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/PROJECT-CHOICES.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/PROJECT-CHOICES.html"
   },
   {
     "title": "Object-Oriented Programming with C# and .NET",
@@ -414,15 +315,6 @@
     "url": "/developer-guides-and-tools/utilities/"
   },
   {
-    "title": "Practice before looking at the answer",
-    "description": "Practise machine learning ideas with small questions, worked examples and explained answers.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/PRACTICE.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/PRACTICE.html"
-  },
-  {
     "title": "Python Dunder Methods Reference: Special Methods and Attributes",
     "description": "Understand Python special methods and attributes for object creation, operators, containers, descriptors, async behavior and serialization.",
     "topic": "Python",
@@ -433,7 +325,7 @@
   },
   {
     "title": "Python Learning Path",
-    "description": "A practical route through Python OOP, special methods, testing, machine learning and a local AI project.",
+    "description": "A practical route through Python OOP, special methods, testing and a local AI project.",
     "topic": "Learning paths",
     "type": "Learning path",
     "level": "",
@@ -621,24 +513,6 @@
     "url": "/developer-guides-and-tools/databases/sql-server-and-mysql/parts/00-start-here/"
   },
   {
-    "title": "Set up Python for the course",
-    "description": "",
-    "topic": "Data science and machine learning",
-    "type": "Guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/SETUP.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/setup/"
-  },
-  {
-    "title": "Start learning machine learning",
-    "description": "Choose a paper or Python route, learn the first machine learning words, and open a small guided example.",
-    "topic": "Data science and machine learning",
-    "type": "Guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/START-HERE.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/start-here/"
-  },
-  {
     "title": "WSL2 Configuration — Memory, CPU and Swap Settings",
     "description": "Review a WSL2 configuration example for memory, CPU, swap and networking. Choose machine-appropriate values and apply changes after saving your work.",
     "topic": "Examples",
@@ -655,14 +529,5 @@
     "level": "Administrator",
     "source": "tools/powershell/system-maintenance/README.md",
     "url": "/developer-guides-and-tools/utilities/windows-maintenance/"
-  },
-  {
-    "title": "Your learning path",
-    "description": "Follow the beginner learning path from reading a table to checking a model and finishing a project.",
-    "topic": "Data science and machine learning",
-    "type": "Browser guide",
-    "level": "",
-    "source": "examples/machine-learning/ml-practical-lessons/LEARNING-PATH.md",
-    "url": "/developer-guides-and-tools/examples/machine-learning/ml-practical-lessons/LEARNING-PATH.html"
   }
 ]

@@ -35,8 +35,6 @@
         {% unless page.url == '/documentation/' %}<li><a href="{{ '/documentation/' | relative_url }}">All topics</a></li>{% endunless %}
         {% if page.path contains 'docs/learning-paths/' and page.url != '/learning-paths/' %}
         <li><a href="{{ '/learning-paths/' | relative_url }}">Learning paths</a></li>
-        {% elsif page.path contains 'examples/machine-learning/ml-practical-lessons/' and page.url != '/examples/machine-learning/ml-practical-lessons/guide/' %}
-        <li><a href="{{ '/examples/machine-learning/ml-practical-lessons/guide/' | relative_url }}">Machine learning course</a></li>
         {% elsif page.path contains 'docs/databases/sql-server-and-mysql/' and page.url != '/databases/sql-server-and-mysql/parts/' %}
         <li><a href="{{ '/databases/sql-server-and-mysql/parts/' | relative_url }}">SQL course parts</a></li>
         {% elsif page.path contains 'apps/' and page.url != '/interactive-tools/' %}

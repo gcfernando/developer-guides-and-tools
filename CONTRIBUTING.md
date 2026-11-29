@@ -18,8 +18,6 @@ Add a subject within an existing category before introducing a new top-level cat
 
 Do not hand-edit generated output. `npm run build` runs all generators in dependency order, with the catalog last. The SQL full-course document remains authoritative; part readers are generated views, not independently maintained copies.
 
-The practical ML course lives in `examples/machine-learning/ml-practical-lessons/`. Its Markdown and HTML workbooks are supplied companion editions; the root build does not regenerate them. Keep lesson explanations, links and expected outputs aligned when editing either edition. Preserve lesson IDs, ZIP names and bundle-relative asset paths. Derive counts and tracks from `coverage.csv`; do not describe the entries as independent exercises when they share code. Update the course README and learning path when its Core route changes.
-
 Register resources in `_data/resources.yml`. Keep one authoritative home and cross-link related guides, apps and examples instead of copying them. Add a topic or resource type only when used; tags or relationship fields should be added with a consumer and validation, not as unused metadata.
 
 Preserve bundle-relative dataset paths, imported byte-identical files, published routes and anchors. Preserve Atlas topic IDs, checkbox IDs and backup format. Keep utility instructions beside scripts and dated upstream snapshots clearly labeled. A directory entry does not establish that a service was tested.
@@ -52,7 +50,7 @@ Use `--strict` when all public URLs must be verified: unresolved requests also r
 
 Atlas compatibility fixtures live in `apps/ai-learning-atlas/tests/fixtures/`. Existing `tools/results/` files are frozen historical evidence, not current test status. Write new local reports beneath ignored `artifacts/` or `.runtime/`; retain routine CI reports as workflow artifacts. Do not overwrite historical evidence to imply a new run.
 
-The rendered-site check also rejects duplicate HTML IDs and literal Markdown left inside expandable sections. It compares the build against `tests/fixtures/public-navigation.json`, a pre-change snapshot of 70 published pages and 5,628 anchors. Keep those destinations working when changing navigation; add aliases rather than replacing old anchors. Do not regenerate the compatibility baseline to hide a regression. The ML course has additional source/reader and saved-progress checks in `course_tools/check_readers.cjs`.
+The rendered-site check also rejects duplicate HTML IDs and literal Markdown left inside expandable sections. It compares the build against `tests/fixtures/public-navigation.json`, a pre-change snapshot of 70 published pages and 5,628 anchors. Keep those destinations working when changing navigation; add aliases rather than replacing old anchors. Do not regenerate the compatibility baseline to hide a regression.
 
 The shared search uses generated public metadata, not full chapter text. Edit `_data/resources.yml` or page metadata and regenerate the catalog. Keep `assets/css/documentation.css` byte-identical for migration provenance; put additive navigation styles in `assets/css/library-navigation.css`.
 

@@ -1,3 +1,0 @@
-POST /predict {"distance_km": 5, "weight_kg": 2}
-POST /predict {"distance_km": 10, "weight_kg": 3}
-POST /predict {"distance_km": 14, "weight_kg": 4}
