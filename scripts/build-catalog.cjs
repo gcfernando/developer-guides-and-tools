@@ -31,6 +31,8 @@ for(const topic of topics) {
   }
   result+='\n';
 }
+// Preserve the former course topic's published fragment after its removal.
+result+='<a id="data-science-and-machine-learning"></a>\n\n';
 result+='## Reading and verification\n\nResources state their own prerequisites and verification limits. Application self-reported progress, example instructions and historical checks are not proof that an exercise ran in your environment.\n\n[Repository overview](README.md) · [Examples](examples/README.md) · [Instruction templates](templates/ai-instructions/README.md)\n';
 output('documentation.md',result,check);
 // Filesystem enumeration differs across operating systems. Serialize routes in

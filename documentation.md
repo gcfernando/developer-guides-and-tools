@@ -141,6 +141,8 @@ Choose a topic below. On the website, **Search library** also finds guides and t
 |---|---|---|
 | [IPTV-org Playlist Directory: Countries, Languages and Categories](docs/media/iptv/playlists.md) | Reference | Beginner |
 
+<a id="data-science-and-machine-learning"></a>
+
 ## Reading and verification
 
 Resources state their own prerequisites and verification limits. Application self-reported progress, example instructions and historical checks are not proof that an exercise ran in your environment.

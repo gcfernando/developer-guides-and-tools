@@ -50,7 +50,7 @@ Use `--strict` when all public URLs must be verified: unresolved requests also r
 
 Atlas compatibility fixtures live in `apps/ai-learning-atlas/tests/fixtures/`. Existing `tools/results/` files are frozen historical evidence, not current test status. Write new local reports beneath ignored `artifacts/` or `.runtime/`; retain routine CI reports as workflow artifacts. Do not overwrite historical evidence to imply a new run.
 
-The rendered-site check also rejects duplicate HTML IDs and literal Markdown left inside expandable sections. It compares the build against `tests/fixtures/public-navigation.json`, a pre-change snapshot of 70 published pages and 5,628 anchors. Keep those destinations working when changing navigation; add aliases rather than replacing old anchors. Do not regenerate the compatibility baseline to hide a regression.
+The rendered-site check also rejects duplicate HTML IDs and literal Markdown left inside expandable sections. It compares the build against `tests/fixtures/public-navigation.json`, a pre-change snapshot of 70 published pages and 5,628 anchors. Keep those destinations working when changing navigation; add aliases rather than replacing old anchors. Do not regenerate the compatibility baseline to hide a regression. For an explicitly authorized content removal, record only the exact retired page URLs and reasons in `tests/fixtures/retired-navigation.json`; every other baseline page and anchor remains required.
 
 The shared search uses generated public metadata, not full chapter text. Edit `_data/resources.yml` or page metadata and regenerate the catalog. Keep `assets/css/documentation.css` byte-identical for migration provenance; put additive navigation styles in `assets/css/library-navigation.css`.
 
