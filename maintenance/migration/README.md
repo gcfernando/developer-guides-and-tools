@@ -11,6 +11,7 @@ Trace the imported guides and tools through their source map, preserved snapshot
 ## Every original file is accounted for
 
 - source-map.csv records the 51 retained original files from the two supplied folders, original SHA-256 digests, sizes, destinations and dispositions.
+- `legacy/Other_Projects/Linux_Commands/` preserves the imported Linux reader scripts, generator and test as gzip snapshots. Their decompressed bytes match the original source map. The redesigned files in `apps/linux-command-reference/` are maintained separately and checked by `npm run check:linux`.
 - legacy/ retains the original repository READMEs as README.original.md.gz, documentation indexes as documentation.md.gz and AI add-ons HTML as ai-coding-addons.html.gz. Lossless compression keeps the exact imported bytes out of document indexes that also scan plain-text files. The provenance check decompresses each archive before comparing its original SHA-256 checksum.
 - The existing README.original.md, documentation.md and ai-coding-addons.html paths contain clearly labeled reading copies with repaired links. Maintained README navigation pages, original Jekyll configurations and the Linux workflow remain alongside them. The source map points to the unchanged archives, not the repaired copies.
 - Identical layouts, CSS and favicon assets were deduplicated.
