@@ -217,7 +217,7 @@
   },
   {
     "title": "Linux Command Reference",
-    "description": "Browse and search 361 commands across 16 categories, online or offline.",
+    "description": "Search 383 Linux reference entries and 46 learning guides for Bash, DevOps, networking and defensive security offline.",
     "topic": "Linux",
     "type": "Interactive reference",
     "level": "All levels",
@@ -225,8 +225,8 @@
     "url": "/developer-guides-and-tools/apps/linux-command-reference/index.html"
   },
   {
-    "title": "Linux Command Reference — Search 361 Commands Offline",
-    "description": "Search 361 Linux commands across 16 categories, read examples and use the reference offline. Review tool requirements and authorized-use boundaries.",
+    "title": "Linux Command Reference — Learning and offline guide",
+    "description": "Learn Bash, search command examples, and work through Linux, networking, DevOps and defensive security exercises offline.",
     "topic": "Linux",
     "type": "Application guide",
     "level": "All levels",

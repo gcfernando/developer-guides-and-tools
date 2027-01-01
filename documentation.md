@@ -104,7 +104,7 @@ Choose a topic below. On the website, **Search library** also finds guides and t
 | Resource | Format | Level |
 |---|---|---|
 | [Linux Command Reference](https://gcfernando.github.io/developer-guides-and-tools/apps/linux-command-reference/index.html) | Interactive reference | All levels |
-| [Linux Command Reference — Search 361 Commands Offline](apps/linux-command-reference/README.md) | Application guide | All levels |
+| [Linux Command Reference — Learning and offline guide](apps/linux-command-reference/README.md) | Application guide | All levels |
 
 <a id="catalog-topic-utilities"></a>
 

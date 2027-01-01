@@ -1,24 +1,40 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 const {execFileSync} = require('node:child_process');
-
-execFileSync(process.execPath, [path.join(__dirname, 'generate-static.cjs'), '--check']);
-const context = vm.createContext({document: {addEventListener() {}}});
-for (const file of ['data.js', 'app.js']) {
-  vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), context);
+const {parseHTML} = require('linkedom');
+const {entries, categories} = require('./data.js');
+const {rank} = require('./app.js');
+const {render, escape} = require('./generate-static.cjs');
+execFileSync(process.execPath,[path.join(__dirname,'generate-static.cjs'),'--check']);
+assert.equal(entries.length,429);
+assert.equal(categories.length,20);
+assert.equal(new Set(entries.map(e=>e.id)).size, entries.length);
+assert.equal(escape('<img src=x onerror=alert(1)>'), '&lt;img src=x onerror=alert(1)&gt;');
+assert.equal(escape("echo $'hello' && echo $&"),'echo $&#39;hello&#39; &amp;&amp; echo $&amp;');
+for (const name of ['|','grep','ss','ip','jq','getent','namei','findmnt','zgrep','resolvectl','getenforce','sestatus','aa-status','command','help']) {
+  assert.equal(entries.find(e=>rank(e,name)===10)?.name,name);
 }
-assert.equal(vm.runInContext('COMMANDS.length', context), 361);
-assert.equal(vm.runInContext('CATS.length', context), 16);
-assert.equal(vm.runInContext('highlight("<script>&", "")', context), '&lt;script&gt;&amp;');
-assert.equal(vm.runInContext('highlight("a.b and aXb", "a.b")', context), '<mark>a.b</mark> and aXb');
-assert.equal(vm.runInContext('highlight("$& and $&", "$&")', context), '<mark>$&amp;</mark> and <mark>$&amp;</mark>');
-assert.equal(vm.runInContext('usageHTML("<code>echo <target> && echo $&</code><br>")', context), '<code>echo &lt;target&gt; &amp;&amp; echo $&amp;</code><br>');
-assert.equal(vm.runInContext('usageHTML("<img src=x onerror=alert(1)>")', context), '&lt;img src=x onerror=alert(1)&gt;');
-const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-assert.equal((html.match(/<tbody/g) || []).length, 1);
-assert.equal((html.match(/<tr>/g) || []).length, 362);
-assert.ok(html.includes('id="totalCount">361</strong>'));
-assert.ok(html.includes("$&#39;user anonymous"));
-console.log('PASS: generated table, counts, literal search and safe command markup.');
+for (const query of ['pipe','pipe to grep','grep pipe','| grep','grep |','pipeline']) {
+  const first = entries.slice().sort((a,b)=>rank(b,query)-rank(a,query))[0];
+  assert.equal(first.id,'pipes',query);
+}
+for (const query of ['permission denied','command not found','df -i','systemctl list-timers','man -k','command -v']) {
+  assert.ok(entries.some(e=>rank(e,query)>0),query);
+}
+assert.ok(entries.filter(e=>rank(e,'code')).length < 100);
+for (const offline of [false,true]) {
+  const {document}=parseHTML(render(offline));
+  assert.equal(document.querySelectorAll('article').length,entries.length);
+  assert.equal(document.querySelector('#totalCount').textContent,'383');
+  for (const e of entries) {
+    const card=document.getElementById(e.id);
+    assert.ok(e.note && e.effect && card);
+    assert.equal(card.querySelector('code')?.textContent || '',e.example);
+    if (e.practice) assert.equal(card.querySelector('.practice code').textContent,e.practice.code);
+    if (card.querySelector('.copy')) assert.equal(e.effect,'Local');
+    if (e.result) assert.ok(e.exercise);
+  }
+  for(const a of document.querySelectorAll('a[href^="#"]')) assert.ok(document.getElementById(a.getAttribute('href').slice(1)));
+  assert.equal(document.querySelectorAll('script[src]').length,offline?0:2);
+}
+console.log('PASS: offline parity, counts, examples, escaping, links, symbols and ranked search.');

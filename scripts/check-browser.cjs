@@ -38,23 +38,23 @@ async function inspect(app, protocol, base) {
     await page.goto(protocol === 'file' ? pathToFileURL(path.join(ROOT, file)).href : base + '/' + file, {waitUntil: 'load'});
     const label = `${app} ${protocol}`;
     if (app === 'linux-command-reference') {
-      await check(`${label}: complete command table and category menu`, async () => {
-        assert.equal(await page.locator('#tableBody tr').count(), 361);
-        assert.equal(await page.locator('#catFilter option').count(), 17);
-        assert.equal(await page.locator('#totalCount').textContent(), '361');
+      await check(`${label}: complete reference and category menu`, async () => {
+        assert.equal(await page.locator('#tableBody article').count(), 429);
+        assert.equal(await page.locator('#catFilter option').count(), 21);
+        assert.equal(await page.locator('#totalCount').textContent(), '383');
       });
       await check(`${label}: literal search and category filters`, async () => {
         for (const query of ['ssh', '[', '__no_such_command_742__']) {
           await page.locator('#searchInput').fill(query);
-          const expected = await page.evaluate(q => COMMANDS.filter(row => row.join(' ').toLowerCase().includes(q)).length, query);
-          assert.equal(await page.locator('#tableBody tr').count(), expected);
+          const expected = await page.evaluate(q => entries.filter(entry => rank(entry,q)).length, query);
+          assert.equal(await page.locator('#tableBody article').count(), expected);
         }
         await page.locator('#searchInput').fill('');
         await page.locator('#catFilter').selectOption('Networking');
-        const expected = await page.evaluate(() => COMMANDS.filter(row => row[1] === 'Networking').length);
-        assert.equal(await page.locator('#tableBody tr').count(), expected);
+        const expected = await page.evaluate(() => entries.filter(entry => entry.cat === 'Networking').length);
+        assert.equal(await page.locator('#tableBody article').count(), expected);
         await page.locator('#catFilter').selectOption('');
-        assert.equal(await page.locator('#tableBody tr').count(), 361);
+        assert.equal(await page.locator('#tableBody article').count(), 429);
       });
       await check(`${label}: stylesheet is loaded locally`, async () => {
         assert.ok(await page.evaluate(() => [...document.styleSheets].some(sheet => sheet.href?.includes('styles.css'))));
@@ -93,8 +93,8 @@ async function inspect(app, protocol, base) {
         const current = page.url();
         try {
           await page.locator('footer a').filter({hasText: 'Linux reference'}).click();
-          await page.waitForSelector('#tableBody tr');
-          assert.equal(await page.locator('#tableBody tr').count(), 361);
+          await page.waitForSelector('#tableBody article');
+          assert.equal(await page.locator('#tableBody article').count(), 429);
         } finally {
           await page.goto(current, {waitUntil: 'load'});
         }

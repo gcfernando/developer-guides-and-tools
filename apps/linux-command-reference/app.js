@@ -1,164 +1,144 @@
-/* ═══════════════════════════════════════════════════
-   Linux Hacker's Bible — app.js
-   UI logic: search, filter, render, category pills
-   ═══════════════════════════════════════════════════ */
-
-/* Derive sorted unique categories from COMMANDS */
-const CATS = [...new Set(COMMANDS.map(c => c[1]))].sort();
-
-let activeCat = '';
-
-/* ── Helpers ──────────────────────────────────────── */
-
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+// Search authored text only. Keep punctuation literal and preserve flag case.
+const readingPaths = typeof module !== 'undefined' ? require('./data.js').paths : paths;
+function rank(entry, query) {
+  const name = entry.name.toLowerCase();
+  const q = query.trim().toLowerCase();
+  if (!q) return 1;
+  if (name === q) return 10;
+  if (Object.entries(readingPaths).some(([field,ids]) =>
+    (field.toLowerCase() === q || (q === 'security' && field === 'Cybersecurity')) && ids.includes(entry.id)
+  )) return 9;
+  if (entry.name === '* ? []' && ['*','?','[]','wildcards'].includes(q)) return 9;
+  if (entry.id === 'pipes' && ['pipe','pipeline','grep pipe','| grep','grep |','how to use grep','pipe with grep'].includes(q)) return 9;
+  if (entry.id === 'cmd-grep' && q === 'find text') return 9;
+  if (entry.id === 'lesson-quotes-and-backslash' && ["'",'"','\\'].includes(q)) return 9;
+  if (entry.id === 'lesson-and-home' && ['~','..','.','/'].includes(q)) return 9;
+  if (entry.id === 'lesson-comment' && q === '#') return 9;
+  const text = [entry.name,entry.cat,entry.note,entry.example,entry.result,entry.exercise,entry.practice?.title,entry.practice?.code,entry.practice?.out].join(' ');
+  const lower = text.toLowerCase();
+  if (/(^|\s)-[a-z]/i.test(query)) return text.includes(query.trim()) ? 5 : 0;
+  if (name.startsWith(q)) return 8;
+  if (name.includes(q)) return 7;
+  if (lower.includes(q)) return 4;
+  return q.split(/\s+/).every(word => lower.includes(word)) ? 2 : 0;
 }
 
-function usageHTML(text) {
-  return escapeHTML(text)
-    .replace(/&lt;(\/?)code&gt;/g, '<$1code>')
-    .replace(/&lt;br\s*\/?&gt;/g, '<br>');
-}
-
-/**
- * Highlight all occurrences of query string inside text.
- * Returns original text when query is empty.
- */
-function highlight(text, q) {
-  if (!q) return escapeHTML(text);
-  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.split(new RegExp('(' + escaped + ')', 'gi'))
-    .map((part, index) => index % 2 ? '<mark>' + escapeHTML(part) + '</mark>' : escapeHTML(part))
-    .join('');
-}
-
-/* ── Build UI ─────────────────────────────────────── */
-
-/**
- * Populate category dropdown and pill buttons.
- * Also sets the total command count in the header stat chip.
- */
-function buildUI() {
-  const sel   = document.getElementById('catFilter');
-  const pills = document.getElementById('catPills');
-
-  CATS.forEach(cat => {
-    /* Dropdown option */
-    const opt = document.createElement('option');
-    opt.value       = cat;
-    opt.textContent = cat;
-    sel.appendChild(opt);
-
-    /* Pill button */
-    const st   = CAT_STYLE[cat] || { bg: '#111', col: '#aaa', border: '#222' };
-    const pill = document.createElement('span');
-    pill.className   = 'pill';
-    pill.textContent = cat;
-    pill.id          = 'pill-' + cat;
-    pill.style.cssText = `background:${st.bg};color:${st.col};border-color:${st.border};`;
-    pill.addEventListener('click', () => {
-      activeCat = (activeCat === cat) ? '' : cat;
-      document.getElementById('catFilter').value = activeCat;
-      syncPills();
-      filterTable();
-    });
-    pills.appendChild(pill);
-  });
-
-  document.getElementById('totalCount').textContent = COMMANDS.length;
-}
-
-/**
- * Sync pill active state to the current activeCat value.
- */
-function syncPills() {
-  CATS.forEach(cat => {
-    const pill = document.getElementById('pill-' + cat);
-    if (!pill) return;
-    const st = CAT_STYLE[cat] || { border: '#222', col: '#aaa' };
-    if (activeCat === cat) {
-      pill.classList.add('active');
-      pill.style.borderColor = st.col;
-    } else {
-      pill.classList.remove('active');
-      pill.style.borderColor = st.border;
+function highlight(root, query) {
+  if (!query) return;
+  const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp('(' + query.split(/\s+/).map(escape).join('|') + ')',
+    /(^|\s)-[a-z]/i.test(query) ? 'g' : 'gi');
+  for (const el of root.querySelectorAll('h3 a, summary, p, code, .meta span:first-child')) {
+    if (el.children.length && !el.classList.contains('try')) continue;
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType !== 3) continue;
+      const parts = node.data.split(pattern);
+      if (parts.length > 1) node.replaceWith(...parts.map((value,i) => {
+        if (!(i % 2)) return value;
+        const mark = document.createElement('mark');
+        mark.textContent = value;
+        return mark;
+      }));
     }
-  });
+  }
 }
 
-/* ── Filter & Render ──────────────────────────────── */
+function init() {
+  const byId = id => document.getElementById(id);
+  const search = byId('searchInput'), topic = byId('catFilter'), body = byId('tableBody');
+  const original = [...body.children];
+  const cards = new Map(entries.map(entry => [entry,byId(entry.id)]));
+  const controls = document.querySelector('.controls');
+  const theme = byId('theme');
+  function appearance() {
+    document.documentElement.dataset.theme = theme.value;
+    try { localStorage.setItem('linux-theme',theme.value); } catch {}
+  }
+  try { theme.value = localStorage.getItem('linux-theme') || 'System'; } catch {}
+  appearance();
+  theme.onchange = appearance;
+  byId('appearance').hidden = controls.hidden = false;
+  document.querySelectorAll('.copy').forEach(button => {
+    button.hidden = false;
+    button.onclick = async () => {
+      const code = button.parentElement.querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        byId('feedback').textContent = 'Command copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        byId('feedback').textContent = 'Text selected. Copy using your device controls.';
+      }
+      setTimeout(() => byId('feedback').textContent = '',3000);
+    };
+  });
 
-/**
- * Filter COMMANDS by active category and search query,
- * then render matching rows into the table body.
- */
-function filterTable() {
-  const q   = document.getElementById('searchInput').value.toLowerCase().trim();
-  const cat = activeCat || document.getElementById('catFilter').value;
-
-  const tbody    = document.getElementById('tableBody');
-  const noResult = document.getElementById('noResults');
-  tbody.innerHTML = '';
-
-  let count = 0;
-
-  COMMANDS.forEach(([cmd, category, desc, usage]) => {
-    /* Category filter */
-    if (cat && category !== cat) return;
-
-    /* Search filter — matches any column */
-    if (q) {
-      const haystack = [cmd, category, desc, usage].join(' ').toLowerCase();
-      if (!haystack.includes(q)) return;
+  function filter(update = true) {
+    const q = search.value.trim(), cat = topic.value;
+    for (const mark of body.querySelectorAll('mark')) {
+      const parent = mark.parentElement;
+      mark.replaceWith(mark.textContent);
+      parent.normalize();
     }
+    const matches = [];
+    byId('matches').hidden = !(q || cat);
+    document.body.classList.toggle('filtered',Boolean(q || cat));
+    for (const [entry,card] of cards) {
+      if (cat && entry.cat !== cat) continue;
+      const score = rank(entry,q);
+      if (score) matches.push({score,card});
+    }
+    if (q || cat) {
+      matches.sort((a,b) => b.score - a.score);
+      body.replaceChildren(...matches.map(match => match.card));
+      highlight(body,q);
+      if (q) {
+        for (const extra of body.querySelectorAll('.practice')) {
+          extra.open = Boolean(extra.querySelector('mark'));
+        }
+      }
+    } else body.replaceChildren(...original);
+    byId('resultCount').textContent = q || cat ? matches.length + ' matches' + (cat ? ' in ' + cat : '') : '';
+    byId('noResults').hidden = matches.length > 0;
+    byId('widen').hidden = !cat;
+    if (update) {
+      const params = new URLSearchParams({q,cat});
+      history.replaceState(null,'',q || cat ? '#search?' + params : '#top');
+    }
+  }
 
-    count++;
-
-    const st = CAT_STYLE[category] || { bg: '#111', col: '#aaa', border: '#222' };
-    const tr = document.createElement('tr');
-
-    tr.innerHTML = `
-      <td>
-        <span class="cmd-text">${highlight(cmd, q)}</span>
-      </td>
-      <td>
-        <span class="cat-badge"
-          style="background:${st.bg};color:${st.col};border:1px solid ${st.border};">
-          ${escapeHTML(category)}
-        </span>
-      </td>
-      <td>
-        <span class="desc-text">${highlight(desc, q)}</span>
-      </td>
-      <td>
-        <span class="usage-text">${usageHTML(usage)}</span>
-      </td>
-    `;
-
-    tbody.appendChild(tr);
-  });
-
-  /* Update result counter */
-  document.getElementById('resultCount').innerHTML =
-    `<strong>${count}</strong> / ${COMMANDS.length}`;
-
-  /* Show/hide empty state */
-  noResult.style.display = count === 0 ? 'block' : 'none';
+  search.oninput = topic.onchange = () => filter();
+  byId('clear').onclick = () => {
+    search.value = topic.value = '';
+    filter();
+    search.focus();
+  };
+  byId('widen').onclick = () => {
+    topic.value = '';
+    filter();
+    search.focus();
+  };
+  function route() {
+    const hash = location.hash.slice(1);
+    const params = new URLSearchParams(hash.startsWith('search?') ? hash.slice(7) : '');
+    search.value = params.get('q') || '';
+    topic.value = params.get('cat') || '';
+    filter(false);
+    if (hash.startsWith('search?')) controls.scrollIntoView();
+    else if (hash) {
+      const target = byId(hash);
+      target?.scrollIntoView();
+      if (target && target.matches('article,h2,section')) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+      }
+    }
+  }
+  window.addEventListener('hashchange',route);
+  route();
 }
-
-/* ── Event Handlers ───────────────────────────────── */
-
-/** Called when the user changes the category dropdown. */
-function onCatSelect() {
-  activeCat = document.getElementById('catFilter').value;
-  syncPills();
-  filterTable();
-}
-
-/* ── Init ─────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', () => {
-  buildUI();
-  filterTable();
-});
+if (typeof document !== 'undefined') init();
+if (typeof module !== 'undefined') module.exports = {rank};
